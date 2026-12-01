@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paintings and everything else · Havemeyer Family Papers</title>
+<meta name="description" content="How paintings and other objects appear together in the Havemeyer Family Papers, and how each was acquired, valued and described there and in other Met Libraries records.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+  :root { color-scheme: dark; --bg: #000; --panel: #0b0b0b; --line: #2a2a2a; --text-h: #fbfbfb; --text: #b8b8b8; --dim: #6d6d6d; --red: #ef3e52; --soft: #a9746e; --other: #e8e4dc; --grey: #5a5757; --node: #1c1c1c; --focus: #99b9e4; --ui: Inter, "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.5 var(--ui); display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  a { color: var(--text-h); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  header .brand { color: var(--text-h); font-weight: 600; font-size: 18px; }
+  header .sub { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+  nav { margin-left: auto; display: flex; flex-wrap: wrap; }
+  nav button { font: inherit; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; color: var(--text-h); background: none; border: 1px solid var(--line); padding: 10px 16px; cursor: pointer; margin: 0 0 -1px -1px; }
+  nav button[aria-selected="true"] { background: var(--text-h); color: var(--bg); }
+  .shell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+  .stage { min-width: 0; overflow: auto; padding: 22px 24px 40px; }
+  aside { border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 22px; }
+  .kicker { color: var(--red); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; font-weight: 600; margin: 0; }
+  h1 { color: var(--text-h); font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; margin: 4px 0 8px; line-height: 1.2; max-width: 30ch; }
+  h1 b { color: var(--red); font-weight: 600; }
+  h2 { color: var(--text-h); font-size: 19px; font-weight: 600; margin: 34px 0 6px; }
+  h3 { color: var(--text-h); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin: 20px 0 8px; }
+  p { margin: 0 0 10px; } .lede { max-width: 82ch; } .small { font-size: 13px; }
+  aside h2 { font-size: 23px; line-height: 1.2; margin: 6px 0 8px; overflow-wrap: anywhere; }
+  svg { display: block; width: 100%; height: auto; } svg text { font-family: var(--ui); fill: var(--text-h); }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin: 16px 0 6px; }
+  .nums div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px; }
+  .nums b { display: block; color: var(--text-h); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; } .nums b.r { color: var(--red); }
+  .nums span { font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .chip { font: inherit; font-size: 13px; font-weight: 600; color: var(--text-h); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .chip[aria-pressed="true"] { background: var(--text-h); color: var(--bg); } .chip i { width: 12px; height: 12px; display: inline-block; } .chip span { color: var(--dim); font-weight: 400; } .chip[aria-pressed="true"] span { color: inherit; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 8px 0 4px; } .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+  .rowb { display: grid; grid-template-columns: minmax(170px, 300px) 1fr 56px; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 7px 4px; cursor: pointer; }
+  .rowb:hover, .rowb.sel { background: var(--panel); } .rowb b { color: var(--text-h); font-weight: 600; } .rowb i { display: block; height: 10px; } .rowb span:last-child { text-align: right; color: var(--text-h); font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; } th { color: var(--text-h); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; } th.rot { font-weight: 400; font-size: 12px; color: var(--text); }
+  td.cell { text-align: center; cursor: pointer; font-variant-numeric: tabular-nums; color: var(--text-h); min-width: 44px; } td.cell:hover { outline: 1px solid var(--text-h); outline-offset: -1px; }
+  .scroll { overflow-x: auto; }
+  blockquote { margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--line); color: var(--text-h); font-family: Georgia, serif; font-size: 15px; overflow-wrap: anywhere; }
+  blockquote footer { font-family: var(--ui); font-size: 12px; color: var(--text); margin-top: 5px; } .srcnote { font-family: var(--ui); font-size: 12px; color: var(--text); margin-top: 4px; }
+  .tag { display: inline-block; font-family: var(--ui); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; margin-right: 6px; color: var(--text-h); } .tag.cas { border-color: var(--red); color: var(--red); } .tag.np { border-color: var(--other); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); margin: 0 0 6px; } .pair > div { padding: 14px 16px 4px 0; } .pair > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+  .btn { font: inherit; font-weight: 600; font-size: 13px; color: var(--text-h); background: none; border: 1px solid var(--text-h); border-radius: 4px; padding: 8px 14px; cursor: pointer; } .btn[disabled] { opacity: .45; }
+  .stat { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--text-h); } .stat b { font-weight: 600; text-align: right; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 5px; }
+  .wt { aspect-ratio: 1; position: relative; overflow: hidden; background: var(--node); border: 1px solid var(--line); padding: 6px; cursor: pointer; font: 400 10.5px/1.25 var(--ui); color: var(--text); text-align: left; }
+  .wt b { display: block; color: var(--dim); font-weight: 600; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wt span { color: var(--text-h); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; } .wt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wt.P { border-bottom: 3px solid var(--red); } .wt.N { border-bottom: 3px solid var(--other); } .wt.U { border-bottom: 3px solid var(--grey); } .wt.sel { outline: 2px solid var(--text-h); outline-offset: -2px; }
+  .metrec { border: 1px solid var(--line); padding: 12px; margin: 0 0 12px; } .metrec img { max-width: 100%; max-height: 280px; display: block; margin: 0 0 10px; }
+  .about { max-width: 78ch; }
+  .rv { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: baseline; width: 100%; text-align: left; font: inherit; font-size: 14px; color: var(--text); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 4px; cursor: pointer; }
+  .rv:hover, .rv.sel { background: var(--panel); color: var(--text-h); } .rv small { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .st-confirmed { border-color: #afe1a5 !important; color: #afe1a5 !important; } .st-corrected { border-color: var(--red) !important; color: var(--red) !important; } .st-rejected { border-color: var(--dim) !important; color: var(--dim) !important; }
+  .form { display: grid; gap: 10px; border: 1px solid var(--line); padding: 14px; margin: 0 0 14px; }
+  .form label { display: grid; gap: 4px; font-size: 13px; } .form label.row { display: flex; gap: 8px; align-items: flex-start; color: var(--text-h); }
+  .form input[type="text"], .form select, .form textarea { font: inherit; font-size: 14px; color: var(--text-h); background: var(--bg); border: 1px solid var(--grey); border-radius: 4px; padding: 7px 9px; width: 100%; }
+  .form textarea { min-height: 64px; resize: vertical; } .form .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn.primary { background: var(--text-h); color: var(--bg); } .picked { border: 1px solid var(--red); padding: 10px; font-size: 13px; }
+  .res { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--line); padding: 8px; margin: 0 0 6px; font-size: 13px; } .res .th { width: 52px; height: 52px; background: var(--node); overflow: hidden; } .res .th img { width: 100%; height: 100%; object-fit: cover; } .res b { color: var(--text-h); display: block; line-height: 1.25; }
+  .reviewed { font-family: var(--ui); font-size: 12px; margin-top: 4px; }
+  .sug { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; border: 1px dashed var(--grey); padding: 8px; margin: 6px 0 12px; font-family: var(--ui); font-size: 13px; color: var(--text); }
+  .sug .th { width: 64px; height: 64px; background: var(--node); overflow: hidden; } .sug .th img { width: 100%; height: 100%; object-fit: cover; } .sug b { color: var(--text-h); display: block; line-height: 1.25; }
+  .rv.has { grid-template-columns: 92px 44px 1fr auto; } .rv .mini { width: 44px; height: 44px; background: var(--node); overflow: hidden; align-self: center; } .rv .mini img { width: 100%; height: 100%; object-fit: cover; }
+  .dot { cursor: pointer; } .dot:hover { stroke: var(--text-h); stroke-width: 2; }
+  @media (max-width: 980px) { html, body { height: auto; } .shell { display: block; } aside { border-left: 0; border-top: 1px solid var(--line); } .pair { grid-template-columns: 1fr; } .pair > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Paintings and everything else</span><span class="sub">Havemeyer Family Papers, 1901–1922</span>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-v="together" aria-selected="true">Together</button>
+    <button role="tab" data-v="acquired" aria-selected="false">Acquired</button>
+    <button role="tab" data-v="valued" aria-selected="false">Valued</button>
+    <button role="tab" data-v="described" aria-selected="false">Described</button>
+    <button role="tab" data-v="objects" aria-selected="false">Objects</button>
+    <button role="tab" data-v="review" aria-selected="false">Review</button>
+    <button role="tab" data-v="about" aria-selected="false">About</button>
+  </nav>
+</header>
+<div class="shell"><main class="stage" id="stage"></main><aside id="panel" aria-live="polite"></aside></div>
+<script src="data.js"></script>
+<script src="identified.js" onerror="this.remove()"></script>
+<script>
+(function () {
+  'use strict';
+  var D = window.HAVEMEYER_DATA, SVG = 'http://www.w3.org/2000/svg', MET = 'https://collectionapi.metmuseum.org/public/collection/v1';
+  var stage = document.getElementById('stage'), panel = document.getElementById('panel');
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function s(t, a, x) { var e = document.createElementNS(SVG, t); for (var k in a) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; return e; }
+  function link(x, h) { var a = el('a', null, x); a.href = h; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  function head(k, t, l) { stage.replaceChildren(el('p', 'kicker', k)); var h = el('h1'); h.innerHTML = t; stage.append(h); if (l) stage.append(el('p', 'lede', l)); }
+  function H2(t, sub) { stage.append(el('h2', null, t)); if (sub) stage.append(el('p', 'lede small', sub)); }
+  var COL = { P: 'var(--red)', N: 'var(--other)', U: 'var(--grey)', none: 'var(--dim)', mixed: 'var(--soft)' };
+  var GNAME = { P: 'Paintings', N: 'Other objects', U: 'Kind uncertain', none: 'No object in the sentence', mixed: 'Both in one sentence' };
+  function legend(keys) { var d = el('div', 'legend'); keys.forEach(function (k) { var x = el('span'); var i = el('i'); i.style.background = COL[k]; x.append(i, document.createTextNode(GNAME[k])); d.append(x); }); return d; }
+  function quote(q, extra) {
+    var bq = el('blockquote', null, q.t || q.s), f = el('footer');
+    f.append(el('span', 'tag' + (q.c ? ' cas' : ''), q.c ? 'Cassatt letter' : 'Other writer'));
+    f.append(document.createTextNode([(q.w || 'Unknown writer') + (q.r ? ' to ' + q.r : ''), q.d || 'undated'].join(', ')));
+    var sn = el('div', 'srcnote', 'Havemeyer Family Papers; text from the saved transcription or its English translation. ' + (extra || ''));
+    if (q.u) sn.append(link('Open the letter in CONTENTdm', q.u)); bq.append(f, sn);
+    var sc0 = q.mid && !REV[q.mid] && sugCardFor(q.mid); if (sc0) bq.append(sc0);
+    var rv = q.mid && REV[q.mid]; if (rv) { var r = el('div', 'reviewed'); r.append(el('span', 'tag st-' + rv.status, 'Reviewed: ' + rv.status), document.createTextNode(reviewSummary(rv))); bq.append(r); }
+    return bq;
+  }
+  function outside(a) {
+    var bq = el('blockquote', null, a.t), f = el('footer');
+    f.append(el('span', 'tag np', 'Not from the family papers'), document.createTextNode((a.coll ? a.coll + ' (CONTENTdm collection). ' : '') + a.s + (a.p ? ', ' + a.p : '')));
+    var sn = el('div', 'srcnote', 'Transcription of the page that prints ' + a.a + ' with the Havemeyer name' + (a.how ? '; text used: ' + a.how : '') + '. '); if (a.u) sn.append(link('Open the record in CONTENTdm', a.u));
+    bq.append(f, sn); return bq;
+  }
+  function listInPanel(kicker, title, sub, rows, render, n) {
+    panel.replaceChildren(el('p', 'kicker', kicker), el('h2', null, title)); if (sub) panel.append(el('p', null, sub));
+    var box = el('div'), shown = n || 12; panel.append(box);
+    (function draw() { box.replaceChildren(); rows.slice(0, shown).forEach(function (r) { box.append(render(r)); }); if (shown < rows.length) { var m = el('button', 'btn', 'Show all ' + rows.length); m.type = 'button'; m.addEventListener('click', function () { shown = rows.length; draw(); }); box.append(m); } })();
+    panel.scrollTop = 0;
+  }
+  var C = D.counts;
+
+  /* ============ reviews: kept in this browser, exported and imported as files ============ */
+  var REV = {}; try { REV = JSON.parse(localStorage.getItem('hv-review') || '{}') || {}; } catch (e) { REV = {}; }
+  function saveRev() { try { localStorage.setItem('hv-review', JSON.stringify(REV)); return true; } catch (e) { return false; } }
+  function reviewSummary(rv) { return (rv.kind ? ' ' + rv.kind + '.' : '') + (rv.obj ? ' ' + rv.obj.museum + ': ' + rv.obj.title + (rv.obj.number ? ' (' + rv.obj.number + ')' : '') + '.' : rv.status === 'rejected' ? ' No object, or cannot tell.' : '') + (rv.by ? ' ' + rv.by + ',' : '') + ' ' + (rv.at || '').slice(0, 10); }
+
+  /* ============ 1. Together ============ */
+  function vTogether() {
+    var cls = {}; D.classes.forEach(function (c) { cls[c[0]] = c[1]; });
+    head('Together', 'In <b>' + cls['Both paintings and other objects'] + '</b> letters, paintings and other objects are discussed side by side.',
+      'The Havemeyer Family Papers are known for Goya, El Greco, Courbet and Degas. The same letters also deal in sculpture, pastels and prints, Islamic pottery, Japanese screens, tapestries and antiquities. This section shows how often the two appear together, year by year and sentence by sentence.');
+    var n = el('div', 'nums');
+    [[C.letters, 'letters and documents with a transcription'], [C.withObjects, 'name at least one object'], [cls['Paintings only'], 'name paintings only'], [cls['Both paintings and other objects'], 'name paintings and other objects', 1], [cls['Other objects only'], 'name other objects only'], [C.breath, 'passages name both within a sentence of each other', 1]].forEach(function (x) { var d = el('div'); d.append(el('b', x[2] ? 'r' : null, String(x[0])), el('span', null, x[1])); n.append(d); });
+    stage.append(n);
+    H2('Year by year', 'Each bar is a year of letters that name an object. Red letters name only paintings, pale ones only other objects, and the band between names both. Touch a year.');
+    var ys = D.years.filter(function (y) { return y.y !== 'n.d.'; }), W = 1100, H = 330, x0 = 40, y0 = 280, bw = (W - x0 - 10) / ys.length, max = Math.max.apply(null, ys.map(function (y) { return (y['Paintings only'] || 0) + (y['Both paintings and other objects'] || 0) + (y['Other objects only'] || 0); }));
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Letters per year by what they name' });
+    var SEG = [['Paintings only', 'var(--red)'], ['Both paintings and other objects', 'var(--soft)'], ['Other objects only', 'var(--other)']];
+    ys.forEach(function (y, i) {
+      var yy = y0, g = s('g', { class: 'dot', tabindex: 0, role: 'button', 'aria-label': y.y });
+      SEG.forEach(function (sg) { var v = y[sg[0]] || 0; if (!v) return; var hh = v / max * 230; yy -= hh; g.append(s('rect', { x: x0 + i * bw + 4, y: yy + 1, width: bw - 8, height: Math.max(1, hh - 2), fill: sg[1] })); });
+      g.append(s('rect', { x: x0 + i * bw, y: 30, width: bw, height: y0 - 30, fill: 'transparent' }));
+      svg.append(g, s('text', { x: x0 + (i + 0.5) * bw, y: y0 + 18, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:var(--text)' }, y.y));
+      var pick = function () { var ls = D.letters.filter(function (l) { return (l.d || '').slice(0, 4) === y.y; }).sort(function (a, b) { return (b.cls === 'Both paintings and other objects') - (a.cls === 'Both paintings and other objects') || (a.d < b.d ? -1 : 1); });
+        listInPanel('Together', y.y, ls.length + ' letters name an object; those naming both kinds come first.', ls, function (l) { var d = el('div', 'stat'), a = link((l.d || 'undated') + ' · ' + (l.w || 'Unknown') + (l.r ? ' to ' + l.r : ''), l.u); a.style.fontWeight = '400'; var x = el('span'); x.append(a, el('div', 'small', l.kinds.join(' · '))); d.append(x, el('b', null, l.P + ' / ' + l.N)); return d; }, 40);
+        panel.insertBefore(el('p', 'small', 'Figures at right: sentences on paintings / on other objects.'), panel.children[3]); };
+      g.addEventListener('click', pick); g.addEventListener('keydown', function (e) { if (e.key === 'Enter') pick(); });
+    });
+    stage.append(svg); var lg = el('div', 'legend'); SEG.forEach(function (sg) { var x = el('span'), i = el('i'); i.style.background = sg[1]; x.append(i, document.createTextNode(sg[0])); lg.append(x); }); stage.append(lg);
+    H2('What kinds of thing', C.sentences + ' sentences name an object: ' + C.P + ' a painting, ' + C.N + ' something else, ' + C.U + ' of uncertain kind. Touch a kind to read its sentences.');
+    kindRows(stage, function (k) { var rows = D.mentions.filter(function (m) { return m.kind === k.kind; }); listInPanel(GNAME[k.g], k.kind, (D.context[k.kind] ? D.context[k.kind] + ' ' : '') + rows.length + ' sentences in ' + k.letters + ' letters, oldest first.', rows, function (m) { return quote(m, m.ident ? 'Identified as “' + m.label + '”. ' : 'Sorted by the words “' + m.label + '”. '); }); });
+    H2('In the same breath', C.breath + ' passages where a painting and another kind of object fall within a sentence of each other.');
+    var box = el('div'); stage.append(box); var shown = 6;
+    (function draw() { box.replaceChildren(); D.breath.slice(0, shown).forEach(function (b) { var q = quote(b); var t = el('div', 'srcnote'); t.append(el('span', 'tag', b.p), el('span', 'tag np', b.n)); q.insertBefore(t, q.children[0]); box.append(q); }); if (shown < D.breath.length) { var m = el('button', 'btn', 'Show all ' + D.breath.length); m.type = 'button'; m.addEventListener('click', function () { shown = D.breath.length; draw(); }); box.append(m); } })();
+    panel.replaceChildren(el('p', 'kicker', 'Together'), el('h2', null, 'How to read this'), el('p', null, 'A letter counts as naming a painting when a sentence names a painter or a picture, and as naming another object when a sentence uses a word such as bronze, pastel, lacquer, tapestry or Tanagra, or names a sculptor or printmaker.'), el('p', 'small', 'Sorting is by rule from the transcriptions, so some sentences are misfiled. Two groups are kept apart as uncertain: Madonnas with no artist named, and Cassatt writing about her own work, which mixes paintings, pastels and prints.'));
+  }
+  function kindRows(into, onPick) {
+    var max = D.kinds[0].n;
+    D.kinds.forEach(function (k) { var r = el('button', 'rowb'); r.type = 'button'; var i = el('i'); i.style.width = Math.max(1, 100 * k.n / max) + '%'; i.style.background = COL[k.g]; var mid = el('span'); mid.append(i); r.append(el('b', null, k.kind), mid, el('span', null, String(k.n)));
+      r.addEventListener('click', function () { stage.querySelectorAll('.rowb.sel').forEach(function (x) { x.classList.remove('sel'); }); r.classList.add('sel'); onPick(k); }); into.append(r); });
+    into.append(legend(['P', 'N', 'U']));
+  }
+
+  /* ============ 2. Acquired ============ */
+  function shade(v, max, g) { return v ? 'color-mix(in srgb, ' + (g === 'P' ? '#ef3e52' : g === 'N' ? '#e8e4dc' : '#8a8787') + ' ' + Math.round(12 + 60 * v / max) + '%, #000)' : 'transparent'; }
+  function vAcquired() {
+    head('Acquired', 'Different hands for <b>different things</b>.', 'Who wrote about paintings and who about other objects, what stage of a purchase each sentence describes, and whose names recur beside each kind.');
+    H2('Who writes about what', 'Sentences by writer and kind of object. Touch a cell to read them.');
+    var kinds = D.kinds, wrap = el('div', 'scroll'), t = el('table'), hr = el('tr'); hr.append(el('th', null, 'Writer')); kinds.forEach(function (k) { var th = el('th', 'rot num', k.kind.replace(/ \(.*$/, '').replace(', artist not named', ' (unnamed)')); th.style.borderBottom = '3px solid ' + COL[k.g]; hr.append(th); }); t.append(hr);
+    var max = 0; D.channels.forEach(function (c) { kinds.forEach(function (k) { max = Math.max(max, c[k.kind] || 0); }); });
+    D.channels.forEach(function (c) { var tr = el('tr'); tr.append(el('th', null, c.w)); kinds.forEach(function (k) { var v = c[k.kind] || 0, td = el('td', 'cell', v ? String(v) : ''); td.style.background = shade(Math.sqrt(v), Math.sqrt(max), k.g); if (v) td.addEventListener('click', function () { var rows = D.mentions.filter(function (m) { return m.wn === c.w && m.kind === k.kind; }); listInPanel(c.w, k.kind, rows.length + ' sentences, oldest first.', rows, function (m) { return quote(m, m.ident ? 'Identified as “' + m.label + '”. ' : ''); }); }); tr.append(td); }); t.append(tr); });
+    wrap.append(t); stage.append(wrap, legend(['P', 'N', 'U']));
+    H2('From seeing to owning', 'What each sentence is doing, read from its verbs: looking, pricing, buying, paying, shipping, giving, or being refused. A sentence can do several. Figures are the share of that kind’s sentences.');
+    var w2 = el('div', 'scroll'), t2 = el('table'), h2 = el('tr'); h2.append(el('th', null, 'Kind of object'), el('th', 'num', 'Sentences')); D.stageNames.forEach(function (n) { h2.append(el('th', 'rot num', n)); }); t2.append(h2);
+    kinds.forEach(function (k) { var tr = el('tr'), th = el('th', null, k.kind); th.style.borderLeft = '3px solid ' + COL[k.g]; tr.append(th, el('td', 'num', String(k.n)));
+      D.stageNames.forEach(function (sn) { var v = k.stages[sn] || 0, pct = Math.round(100 * v / k.n), td = el('td', 'cell', v ? pct + '%' : ''); td.style.background = shade(pct, 60, k.g); td.title = v + ' sentences'; if (v) td.addEventListener('click', function () { var rows = D.mentions.filter(function (m) { return m.kind === k.kind && m.st.indexOf(sn) >= 0; }); listInPanel(k.kind, sn, rows.length + ' sentences, oldest first.', rows, function (m) { return quote(m); }); }); tr.append(td); }); t2.append(tr); });
+    w2.append(t2); stage.append(w2);
+    var moreN = D.via.filter(function (v) { return v.N > v.P && v.N >= 4; }).map(function (v) { return v.v; });
+    H2('Through whom', 'Names that appear in the same sentence as an object, split by kind.' + (moreN.length ? ' ' + moreN.join(', ') + (moreN.length === 1 ? ' turns' : ' turn') + ' up more often beside other objects than beside paintings.' : ''));
+    var W = 1100, rowH = 26, V = D.via.filter(function (v) { return v.P + v.N >= 4; }), H = V.length * rowH + 30, mx = Math.max.apply(null, V.map(function (v) { return Math.max(v.P, v.N); })), svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Names beside paintings and beside other objects' }), mid = 560;
+    V.forEach(function (v, i) { var y = 20 + i * rowH, g = s('g', { class: 'dot', tabindex: 0, role: 'button' });
+      g.append(s('rect', { x: mid - 70 - v.P / mx * 380, y: y, width: v.P / mx * 380, height: 16, fill: 'var(--red)' }), s('rect', { x: mid + 70, y: y, width: v.N / mx * 380, height: 16, fill: 'var(--other)' }));
+      g.append(s('text', { x: mid, y: y + 13, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 }, v.v), s('text', { x: mid - 76 - v.P / mx * 380, y: y + 13, 'text-anchor': 'end', 'font-size': 12, style: 'fill:var(--text)' }, String(v.P)), s('text', { x: mid + 76 + v.N / mx * 380, y: y + 13, 'font-size': 12, style: 'fill:var(--text)' }, String(v.N)));
+      var pick = function () { var rows = D.mentions.filter(function (m) { return m.via.indexOf(v.v) >= 0; }).sort(function (a, b) { return (a.g === 'N' ? 0 : 1) - (b.g === 'N' ? 0 : 1); }); listInPanel('Through whom', v.v, rows.length + ' sentences name ' + v.v + ' beside an object; other objects first.', rows, function (m) { return quote(m, m.kind + '. '); }); };
+      g.addEventListener('click', pick); g.addEventListener('keydown', function (e) { if (e.key === 'Enter') pick(); }); svg.append(g); });
+    svg.append(s('text', { x: mid - 70, y: 12, 'text-anchor': 'end', 'font-size': 11, 'letter-spacing': 2, style: 'fill:var(--text)' }, 'BESIDE PAINTINGS'), s('text', { x: mid + 70, y: 12, 'font-size': 11, 'letter-spacing': 2, style: 'fill:var(--text)' }, 'BESIDE OTHER OBJECTS')); stage.append(svg);
+    panel.replaceChildren(el('p', 'kicker', 'Acquired'), el('h2', null, 'What this shows'), el('p', null, 'Paintings came mostly through Cassatt’s advice and the Durand-Ruel gallery, with Duret for French pictures, Madrazo for Spanish ones and Harnisch for Italian. Other objects have their own routes: Harnisch again for sculpture, Kelekian for pottery, glass and antiquities, Freer and Japanese dealers for Asian art.'), el('p', 'small', 'The stage of a purchase is read from verbs in the sentence, so “I saw the Goya you bought” counts under both seeing and buying. Names are matched as written.'));
+  }
+
+  /* ============ 3. Valued ============ */
+  function vValued() {
+    var T = D.trans, byG = {}; T.forEach(function (t) { (byG[t.g] = byG[t.g] || []).push(t); });
+    function med(a) { a = a.slice().sort(function (x, y) { return x - y; }); return a.length ? a[Math.floor(a.length / 2)] : 0; }
+    head('Valued', '<b>' + T.length + '</b> sentences put a sum on something.', (byG.P || []).length + ' are about paintings, ' + (byG.N || []).length + ' about other objects, and ' + (byG.none || []).length + ' name a sum with no object in the sentence. Sums are shown as written; nothing is converted between currencies or years.');
+    H2('Sums in francs, year by year', 'Each dot is a sentence naming a sum in francs, on a scale where each step is ten times the last. Touch a dot.');
+    var F = T.filter(function (t) { return t.cur === 'francs' && t.val >= 100 && t.y; }), W = 1100, H = 420, x0 = 70, y0 = 370, svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Sums in francs by year and kind of object' });
+    var lo = 2, hi = 6.4, X = function (y) { return x0 + (Number(y) - 1901 + 0.5) * ((W - x0 - 20) / 22); }, Y = function (v) { return y0 - (Math.log10(v) - lo) / (hi - lo) * 330; };
+    [100, 1000, 10000, 100000, 1000000].forEach(function (v) { svg.append(s('line', { x1: x0, y1: Y(v), x2: W - 20, y2: Y(v), stroke: 'var(--line)' }), s('text', { x: x0 - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, style: 'fill:var(--text)' }, v.toLocaleString())); });
+    for (var y = 1901; y <= 1922; y++) svg.append(s('text', { x: X(y), y: y0 + 20, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:var(--text)' }, String(y)));
+    var seenPos = {};
+    F.sort(function (a, b) { return (a.g === 'N') - (b.g === 'N'); }).forEach(function (t) { var key = t.y + ':' + Math.round(Y(t.val) / 6), k = seenPos[key] = (seenPos[key] || 0) + 1, cx = X(t.y) + ((k % 2 ? 1 : -1) * Math.ceil((k - 1) / 2) * 7);
+      var c = s('circle', { cx: cx, cy: Y(t.val), r: t.g === 'N' ? 6 : 5, fill: COL[t.g], 'fill-opacity': t.g === 'none' ? 0.5 : 0.9, class: 'dot', tabindex: 0, role: 'button', 'aria-label': t.a + ', ' + t.y }); c.append(s('title', {}, t.a + ' · ' + (t.label || GNAME[t.g])));
+      var pick = function () { panel.replaceChildren(el('p', 'kicker', GNAME[t.g] + (t.kinds.length ? ' · ' + t.kinds.join(', ') : '')), el('h2', null, t.a), el('p', null, t.kind + (t.label ? ' · ' + t.label : '')), quote(t)); panel.scrollTop = 0; };
+      c.addEventListener('click', pick); c.addEventListener('keydown', function (e) { if (e.key === 'Enter') pick(); }); svg.append(c); });
+    stage.append(svg, legend(['P', 'N', 'U', 'mixed', 'none']));
+    H2('Paintings against other objects', 'How many sums, and the middle sum where it is in francs.');
+    var t = el('table'), hr = el('tr'); ['', 'Sentences', 'In francs', 'Middle sum in francs', 'Largest in francs', 'Purchases', 'Offers or asking prices'].forEach(function (x, i) { hr.append(el('th', i ? 'num' : null, x)); }); t.append(hr);
+    ['P', 'N', 'U', 'mixed', 'none'].forEach(function (g) { var a = byG[g] || []; if (!a.length) return; var fr = a.filter(function (x) { return x.cur === 'francs' && x.val >= 100; }).map(function (x) { return x.val; }), tr = el('tr'), th = el('th', null, GNAME[g]); th.style.borderLeft = '3px solid ' + COL[g];
+      tr.append(th, el('td', 'num', String(a.length)), el('td', 'num', String(fr.length)), el('td', 'num', fr.length ? med(fr).toLocaleString() : '—'), el('td', 'num', fr.length ? Math.max.apply(null, fr).toLocaleString() : '—'), el('td', 'num', String(a.filter(function (x) { return x.kind === 'Purchase'; }).length)), el('td', 'num', String(a.filter(function (x) { return x.kind === 'Offer or asking price'; }).length)));
+      tr.style.cursor = 'pointer'; tr.addEventListener('click', function () { listInPanel('Valued', GNAME[g], a.length + ' sentences, oldest first.', a.slice().sort(function (x, y) { return (x.d || '9') < (y.d || '9') ? -1 : 1; }), function (x) { var w = el('div'); w.append(el('p', 'small', [x.kind, x.a + (x.cur ? ' (' + x.cur + ')' : ''), x.label].filter(Boolean).join(' · ')), quote(x)); return w; }); }); t.append(tr); });
+    stage.append(t);
+    H2('The sums on other objects', 'Every sentence that prices something that is not a painting.');
+    var nb = el('div'); stage.append(nb); (byG.N || []).slice().sort(function (a, b) { return (a.d || '9') < (b.d || '9') ? -1 : 1; }).forEach(function (x) { nb.append(el('p', 'small', [x.kind, x.a + (x.cur ? ' (' + x.cur + ')' : ''), x.kinds.join(', '), x.label].filter(Boolean).join(' · ')), quote(x)); });
+    panel.replaceChildren(el('p', 'kicker', 'Valued'), el('h2', null, 'Reading the sums'), el('p', null, 'A sum is tied to an object when the same sentence, or the one beside it, names one. In francs, the middle sum is ' + med((byG.P || []).filter(function (x) { return x.cur === 'francs' && x.val >= 100; }).map(function (x) { return x.val; })).toLocaleString() + ' for paintings and ' + med((byG.N || []).filter(function (x) { return x.cur === 'francs' && x.val >= 100; }).map(function (x) { return x.val; })).toLocaleString() + ' for other objects. The letters price far fewer non-paintings, and several of those sums are for sculpture, so the comparison rests on a small number of sentences.'), el('p', 'small', 'These are sentences, not sales: one purchase can be priced in several letters, an asking price is not a price paid, and francs of 1902 are not francs of 1920. Figures were read from the text by rule and a few will be wrong. The pages from Met publications used here state no prices beside the Havemeyer numbers.'));
+  }
+
+  /* ============ 4. Described ============ */
+  function vDescribed() {
+    head('Described', 'The same words for a Goya and for a <b>lustre bowl</b>.', 'How the letters talk about paintings and about other objects, and how the Met’s own publications, held in other CONTENTdm collections, describe the objects that came to the Museum.');
+    H2('Words of judgement', 'How often each word occurs per 100 sentences about paintings and per 100 about other objects. Touch a word.');
+    var V = D.voc, W = 1100, rowH = 24, H = V.length * rowH + 28, mx = Math.max.apply(null, V.map(function (v) { return Math.max(v.p, v.n); })), mid = 560, svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Words of judgement by kind of object' });
+    V.forEach(function (v, i) { var y = 22 + i * rowH, g = s('g', { class: 'dot', tabindex: 0, role: 'button' });
+      g.append(s('rect', { x: mid - 60 - v.p / mx * 400, y: y, width: v.p / mx * 400, height: 14, fill: 'var(--red)' }), s('rect', { x: mid + 60, y: y, width: v.n / mx * 400, height: 14, fill: 'var(--other)' }), s('text', { x: mid, y: y + 12, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600 }, v.w), s('text', { x: mid - 66 - v.p / mx * 400, y: y + 12, 'text-anchor': 'end', 'font-size': 11, style: 'fill:var(--text)' }, String(v.p)), s('text', { x: mid + 66 + v.n / mx * 400, y: y + 12, 'font-size': 11, style: 'fill:var(--text)' }, String(v.n)));
+      var pick = function () { var rx = new RegExp('\\b' + v.w + '\\b', 'i'), rows = D.mentions.filter(function (m) { return rx.test(m.t) && m.g !== 'U'; }).sort(function (a, b) { return (a.g === 'N' ? 0 : 1) - (b.g === 'N' ? 0 : 1); }); listInPanel('Words of judgement', '“' + v.w + '”', v.cp + ' sentences about paintings, ' + v.cn + ' about other objects; other objects first.', rows, function (m) { return quote(m, m.kind + '. '); }); };
+      g.addEventListener('click', pick); g.addEventListener('keydown', function (e) { if (e.key === 'Enter') pick(); }); svg.append(g); });
+    svg.append(s('text', { x: mid - 60, y: 12, 'text-anchor': 'end', 'font-size': 11, 'letter-spacing': 2, style: 'fill:var(--text)' }, 'PAINTINGS'), s('text', { x: mid + 60, y: 12, 'font-size': 11, 'letter-spacing': 2, style: 'fill:var(--text)' }, 'OTHER OBJECTS')); stage.append(svg);
+    H2('Two archives, side by side', 'For each kind of object: on the left, how the letters speak of it; on the right, how a Met publication or record in another CONTENTdm collection describes an object of that kind that carries the Havemeyer name.');
+    var MAP = { 'Drawings, pastels and watercolors': 'Drawings, pastels and watercolors', 'Prints': 'Prints', 'Sculpture': 'Sculpture', 'Asian art': 'Asian art', 'Islamic and Near Eastern art': 'Islamic and Near Eastern art', 'Decorative arts and textiles': 'Decorative arts and textiles', 'Egyptian, Greek and Roman art': 'Egyptian, Greek and Roman art', 'European painting': 'European painting', 'American painting': 'American painting' };
+    D.kinds.forEach(function (k) {
+      var L = D.mentions.filter(function (m) { return m.kind === k.kind; }), R = D.accs.filter(function (a) { return a.cat === MAP[k.kind]; });
+      var hd = el('h3', null, k.kind); hd.style.borderLeft = '3px solid ' + COL[k.g]; hd.style.paddingLeft = '8px'; stage.append(hd);
+      var pr = el('div', 'pair'), a = el('div'), b = el('div');
+      a.append(el('p', 'small', 'In the Havemeyer Family Papers: ' + L.length + ' sentences'));
+      var pick3 = L.filter(function (m) { return m.t.length > 90 && m.t.length < 340; }); pick3 = [pick3[0], pick3[Math.floor(pick3.length / 2)], pick3[pick3.length - 1]].filter(Boolean).filter(function (x, i, arr) { return arr.indexOf(x) === i; });
+      pick3.forEach(function (m) { a.append(quote(m)); });
+      var ma = el('button', 'btn', 'Read all ' + L.length); ma.type = 'button'; ma.addEventListener('click', function () { listInPanel('In the family papers', k.kind, L.length + ' sentences, oldest first.', L, function (m) { return quote(m); }); }); a.append(ma);
+      b.append(el('p', 'small', 'In other CONTENTdm records: ' + R.length + ' Met objects of this kind cited with the Havemeyer name'));
+      if (R.length) { R.slice().sort(function (x, y) { return y.n - x.n; }).slice(0, 2).forEach(function (x) { b.append(outside(x)); }); var mb = el('button', 'btn', 'Read all ' + R.length); mb.type = 'button'; mb.addEventListener('click', function () { listInPanel('In other CONTENTdm records', k.kind, R.length + ' Met objects; the most often cited first.', R.slice().sort(function (x, y) { return y.n - x.n; }), function (x) { var w = el('div'); w.append(el('p', 'small', x.a + ' · cited ' + x.n + (x.n === 1 ? ' time' : ' times')), outside(x)); return w; }, 8); }); b.append(mb); }
+      else b.append(el('p', 'small', 'No object of this kind could be sorted from the other records. The letters are the only source here.'));
+      pr.append(a, b); stage.append(pr);
+    });
+    panel.replaceChildren(el('p', 'kicker', 'Described'), el('h2', null, 'Two voices'), el('p', null, 'The letters describe things as they are being hunted: what a dealer says, what it costs, whether it is genuine. The Museum’s publications describe what arrived: a title, a material, a date and a credit line. Other objects are thin in the letters and thick in the publications, where Asian and Islamic pieces far outnumber the paintings.'), el('p', 'small', 'Records from other collections are quoted from the transcription of the page that prints the Havemeyer name, never from the catalog entry, with their collection, record and page. ' + D.accs.filter(function (a) { return a.g === 'U'; }).length + ' of the ' + C.accs + ' cited Met objects could not be sorted into a kind from the words on the page.'));
+  }
+
+  /* ============ 5. Objects ============ */
+  var cache = new Map(), pend = {}, gate = Promise.resolve(), wdMap = null;
+  try { JSON.parse(localStorage.getItem('hv-met') || '[]').forEach(function (r) { cache.set(r.acc, r); }); } catch (e) {}
+  function persist() { try { localStorage.setItem('hv-met', JSON.stringify(Array.from(cache.values()).map(function (r) { return { acc: r.acc, found: r.found, title: r.title, artist: r.artist, date: r.date, medium: r.medium, dept: r.dept, credit: r.credit, img: r.img, url: r.url, num: r.num }; }))); } catch (e) {} }
+  function mget(u, n) { var slot = gate.then(function () { return new Promise(function (r) { setTimeout(r, 40); }); }); gate = slot;
+    return slot.then(function () { return fetch(u); }).then(function (r) { if (r.status === 404) return null; if ((r.status === 403 || r.status === 429 || r.status >= 500) && (n || 0) < 3) return new Promise(function (res) { setTimeout(res, 1500 * ((n || 0) + 1)); }).then(function () { return mget(u, (n || 0) + 1); }); if (!r.ok) throw new Error('The Met catalog answered ' + r.status + '.'); return r.json(); }, function () { var e = new Error('The Met catalog could not be reached from this page.'); e.net = true; throw e; }); }
+  function base(a) { var m = /(\d+\.\d+\.\d+)/.exec(a || ''); return m ? m[1] : String(a || ''); }
+  function bulk(accs) { if (wdMap) return wdMap; var ch = []; for (var i = 0; i < accs.length; i += 150) ch.push(accs.slice(i, i + 150));
+    wdMap = Promise.all(ch.map(function (c) { var q = 'SELECT ?inv ?metid WHERE { VALUES ?inv { ' + c.map(function (a) { return '"' + base(a) + '"'; }).join(' ') + ' } ?item wdt:P217 ?inv ; wdt:P3634 ?metid . }';
+      return fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/sparql-results+json' }, body: 'query=' + encodeURIComponent(q) }).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }); }))
+      .then(function (parts) { var m = {}; parts.forEach(function (j) { ((j && j.results && j.results.bindings) || []).forEach(function (b) { if (b.inv && b.metid) m[b.inv.value] = b.metid.value; }); }); return m; }); return wdMap; }
+  function resolve(acc, hints) { if (cache.has(acc)) return Promise.resolve(cache.get(acc)); if (pend[acc]) return pend[acc];
+    function rec(o) { return { acc: acc, found: true, num: o.accessionNumber, title: o.title, artist: o.artistDisplayName || o.culture, date: o.objectDate, medium: o.medium, dept: o.department, credit: o.creditLine, img: o.primaryImageSmall, url: o.objectURL }; }
+    function tryIds(ids) { var i = 0, nx = function () { if (i >= ids.length) return null; return mget(MET + '/objects/' + ids[i++]).then(function (o) { return o && base(o.accessionNumber) === base(acc) ? rec(o) : nx(); }); }; return Promise.resolve(nx()); }
+    function search(q, n) { return mget(MET + '/search?q=' + encodeURIComponent(q)).then(function (j) { return tryIds(((j && j.objectIDs) || []).slice(0, n)); }); }
+    var h = hints && hints[base(acc)];
+    pend[acc] = (h ? tryIds([Number(h)]) : Promise.resolve(null)).then(function (r) { return r || search('"' + base(acc) + '"', 8); }).then(function (r) { return r || search(base(acc), 20); }).then(function (r) { r = r || { acc: acc, found: false }; cache.set(acc, r); persist(); delete pend[acc]; return r; }, function (e) { delete pend[acc]; throw e; });
+    return pend[acc]; }
+  function metRecord(acc, into) { var box = el('div', 'metrec'); box.append(el('p', 'small', 'Asking the Met catalog for ' + acc + '…')); into.append(box);
+    resolve(acc).then(function (r) { box.replaceChildren(); if (!r.found) { box.append(el('p', 'small', acc + ' was not found in the Met’s online catalog; the number may be misprinted in the source.'), link('Search the Met website', 'https://www.metmuseum.org/art/collection/search?q=' + encodeURIComponent(acc))); return; }
+      if (r.img) { var im = new Image(); im.alt = r.title || ''; im.src = r.img; box.append(im); } var b = el('b', null, r.title || '(untitled)'); b.style.color = 'var(--text-h)'; var p = el('p'); p.append(b); box.append(p, el('p', 'small', [r.artist, r.date, r.medium].filter(Boolean).join(' · ')), el('p', 'small', [r.dept, r.credit, r.num].filter(Boolean).join(' · '))); if (r.url) box.append(link('Open in the Met collection', r.url)); },
+      function (e) { box.replaceChildren(el('p', 'small', e.message), link('Search the Met website', 'https://www.metmuseum.org/art/collection/search?q=' + encodeURIComponent(acc))); }); }
+  var stop = { stop: true }, wallG = 'M';
+  function vMentioned() {
+    var groups = {}, order = [];
+    D.works.forEach(function (w) { var g = { key: 'work:' + w.id, type: 'work', w: w, label: w.label, top: w.artist.replace(/\s*\(.*$/, ''), kind: w.cat, g: w.g, n: w.n, rep: 'work:' + w.id }; groups[w.label] = g; order.push(g); });
+    D.mentions.forEach(function (m) { if (m.ident || groups[m.label] && groups[m.label].type === 'work') return; var g = groups[m.kind + '|' + m.label]; if (!g) { g = groups[m.kind + '|' + m.label] = { key: m.kind + '|' + m.label, type: 'group', label: m.label, top: m.kind, kind: m.kind, g: m.g, n: 0, rep: m.mid, rows: [] }; order.push(g); } g.n++; g.rows.push(m); });
+    order.sort(function (a, b) { return (a.g === b.g ? 0 : a.g === 'N' ? -1 : b.g === 'N' ? 1 : a.g === 'U' ? -1 : 1) || b.n - a.n; });
+    head('Objects', '<b>' + order.length + '</b> things the letters mention.', D.works.length + ' are works that could be identified; the rest are artists named without a title and kinds of object named without a maker. Each is tied, where possible, to a record in the Met’s catalog or to a Wikipedia article, and shows that picture. A dashed frame marks a picture that only stands for the kind of thing.');
+    var tg = el('div', 'chips'); [['M', 'Everything mentioned in the letters'], ['N', 'Not paintings'], ['P', 'Paintings'], ['U', 'Kind uncertain']].forEach(function (m) { var b = el('button', 'chip', m[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(wallG === m[0])); b.addEventListener('click', function () { wallG = m[0]; vObjects(); }); tg.append(b); }); stage.append(tg);
+    var status = el('p', 'small'), wall = el('div', 'wall'); stage.append(status, wall);
+    function paint(g) { var sg = sugOf(g.rep); if (!sg || !sg.img || g.pic) return; g.pic = true; var im = new Image(); im.alt = g.label; im.loading = 'lazy'; im.src = sg.img; im.onerror = function () { im.remove(); g.pic = false; }; g.tile.append(im); g.tile.style.borderStyle = sg.strength === 'weak' ? 'dashed' : 'solid'; }
+    function count(msg) { var looked = order.filter(function (g) { return SUG[g.rep] !== undefined; }).length, tied = order.filter(function (g) { return sugOf(g.rep); }).length, pics = order.filter(function (g) { return g.pic; }).length; status.textContent = msg || (looked + ' of ' + order.length + ' looked up: ' + tied + ' tied to a record or article, ' + pics + ' shown as pictures.'); }
+    order.forEach(function (g) { var t = el('button', 'wt ' + g.g); t.type = 'button'; t.append(el('b', null, g.top), el('span', null, g.label + (g.type === 'group' ? ' · ' + g.n : ''))); t.title = g.top + ': ' + g.label; g.tile = t; wall.append(t);
+      t.addEventListener('click', function () { wall.querySelectorAll('.sel').forEach(function (y) { y.classList.remove('sel'); }); t.classList.add('sel');
+        panel.replaceChildren(el('p', 'kicker', g.kind), el('h2', null, g.label)); var sc = sugCardFor(g.rep); if (sc) panel.append(sc); else panel.append(el('p', 'small', SUG[g.rep] && SUG[g.rep].none ? 'No museum record or Wikipedia article could be tied to this.' : 'Not looked up yet.'));
+        if (g.type === 'work') { panel.append(el('p', null, g.w.desc)); if (g.w.met) panel.append(el('p', 'small', 'Met catalog: ' + g.w.met + '. Standing: ' + g.w.out + '.')); panel.append(el('h3', null, 'In the letters')); D.mentions.filter(function (m) { return m.label === g.label; }).forEach(function (m) { panel.append(quote(m)); }); }
+        else { panel.append(el('p', null, (D.context[g.kind] || '') + ' ' + g.n + ' sentences; each has its own suggestion in the Review section.')); panel.append(el('h3', null, 'In the letters')); g.rows.slice(0, 30).forEach(function (m) { panel.append(quote(m)); }); }
+        panel.scrollTop = 0; }); paint(g); });
+    count();
+    var todo = order.filter(function (g) { return SUG[g.rep] === undefined; }).map(function (g) { return g.type === 'work' ? { id: g.rep, type: 'work', w: g.w, g: g } : { id: g.rep, type: 'sent', m: g.rows[0], g: g }; });
+    var again = el('button', 'btn', 'Try again'); again.type = 'button'; again.style.margin = '0 0 12px'; again.addEventListener('click', function () { clearNotFound(); vObjects(); }); stage.insertBefore(again, wall);
+    if (todo.length) identifyAll(todo, function (n, f, msg) { order.forEach(paint); count(msg); }).then(function (msg) { order.forEach(paint); count(msg); });
+    panel.replaceChildren(el('p', 'kicker', 'Objects'), el('h2', null, 'How things were tied'), el('p', null, 'A work with a Met number shows the Met’s record. A work without one is searched among the Met’s Havemeyer objects by its artist, then on Wikipedia. An artist named without a title shows a Havemeyer work by that artist; a kind of object shows a Havemeyer object of that kind.'), el('p', 'small', 'These ties are made automatically and are suggestions. “Strong” means a Met number that Museum publications print; “tentative” means matching words; “weak” means the picture only stands for the artist or the kind. Confirm or correct them in the Review section.'));
+  }
+  function vObjects() {
+    stop.stop = true; stop = { stop: false }; var mine = stop, items = [];
+    D.works.filter(function (w) { return w.g === wallG; }).forEach(function (w) { items.push({ src: 'letters', top: w.artist.replace(/\s*\(.*$/, ''), label: w.label, acc: (w.acc || '').split(';')[0].trim(), g: w.g, open: function () {
+      panel.replaceChildren(el('p', 'kicker', w.cat + ' · ' + w.artist), el('h2', null, w.label), el('p', null, w.desc)); [['Sentences in the letters', w.n], ['Years', w.first ? w.first + (w.last !== w.first ? '–' + w.last : '') : 'undated'], ['Where it stands', w.out]].forEach(function (x) { var d = el('div', 'stat'); d.append(el('span', null, x[0]), el('b', null, String(x[1]))); panel.append(d); });
+      if (w.met) panel.append(el('p', 'small', 'Met catalog: ' + w.met + (/Possible/.test(w.out) ? ' (a suggestion to check)' : ''))); (w.acc || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (a) { metRecord(a, panel); });
+      panel.append(el('h3', null, 'In the letters')); D.mentions.filter(function (m) { return m.label === w.label; }).forEach(function (m) { panel.append(quote(m)); }); panel.scrollTop = 0; } }); });
+    D.accs.filter(function (a) { return a.g === wallG; }).forEach(function (a) { items.push({ src: 'records', top: a.cat.replace(/;.*$/, ''), label: a.a, acc: a.a, g: a.g, open: function () {
+      panel.replaceChildren(el('p', 'kicker', a.cat), el('h2', null, a.a)); metRecord(a.a, panel); panel.append(el('p', 'small', 'Sorted as ' + a.cat + '. Basis: ' + a.basis + '. Cited ' + a.n + (a.n === 1 ? ' time' : ' times') + ' with the Havemeyer name.'), el('h3', null, 'The page where it is printed'), outside(a));
+      a.w.forEach(function (id) { var w = D.works.filter(function (x) { return x.id === id; })[0]; if (w) { panel.append(el('h3', null, 'In the letters'), el('p', null, w.label + ': ' + w.desc)); } }); panel.scrollTop = 0; } }); });
+    items.sort(function (x, y) { return (x.src === 'letters' ? 0 : 1) - (y.src === 'letters' ? 0 : 1) || x.top.localeCompare(y.top) || x.label.localeCompare(y.label, undefined, { numeric: true }); });
+    var nL = items.filter(function (x) { return x.src === 'letters'; }).length;
+    head('Objects', '<b>' + items.length + '</b> ' + (wallG === 'P' ? 'paintings' : wallG === 'N' ? 'objects that are not paintings' : 'objects of uncertain kind') + '.', nL + ' are works identified in the letters; ' + (items.length - nL) + ' are Met objects that Museum publications cite with the Havemeyer name. A tile shows a picture where the Met’s open catalog supplies one, and its label everywhere else.');
+    if (wallG === 'M') { vMentioned(); return; }
+    var tg = el('div', 'chips'); [['M', 'Everything mentioned in the letters'], ['N', 'Not paintings'], ['P', 'Paintings'], ['U', 'Kind uncertain']].forEach(function (m) { var b = el('button', 'chip', m[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(wallG === m[0])); b.addEventListener('click', function () { wallG = m[0]; vObjects(); }); tg.append(b); }); stage.append(tg);
+    var status = el('p', 'small'); stage.append(status); var wall = el('div', 'wall'); stage.append(wall);
+    items.forEach(function (x) { var t = el('button', 'wt ' + x.g); t.type = 'button'; t.append(el('b', null, x.top), el('span', null, x.label)); t.title = x.top + ': ' + x.label; t.addEventListener('click', function () { wall.querySelectorAll('.sel').forEach(function (y) { y.classList.remove('sel'); }); t.classList.add('sel'); x.open(); }); x.tile = t; wall.append(t); });
+    function paint(x) { var r = cache.get(x.acc); if (!r || !r.found || !r.img || x.pic) return; x.pic = true; var im = new Image(); im.alt = x.top + ': ' + (r.title || x.label); im.loading = 'lazy'; im.src = r.img; im.onerror = function () { im.remove(); x.pic = false; }; x.tile.append(im); if (r.title) x.tile.title = (r.artist ? r.artist + ': ' : '') + r.title + ' · ' + x.acc; }
+    function count(msg) { var w = items.filter(function (x) { return x.acc; }), done = w.filter(function (x) { return cache.has(x.acc); }).length, pics = items.filter(function (x) { return x.pic; }).length; status.textContent = msg || (pics + ' shown as pictures, ' + (items.length - pics) + ' as labels. ' + done + ' of ' + w.length + ' Met numbers looked up' + (done < w.length ? '…' : '.')); }
+    items.forEach(paint); count();
+    var todo = items.filter(function (x) { return x.acc && !cache.has(x.acc); });
+    if (todo.length) bulk(todo.map(function (x) { return x.acc; })).then(function (h) { var i = 0; function w() { if (i >= todo.length || mine.stop) return Promise.resolve(); var x = todo[i++]; return resolve(x.acc, h).then(function () { paint(x); count(); }, function (e) { if (e && e.net) { mine.stop = true; count(e.message + ' Pictures load only when this page is served from the web or opened as a file, not inside a preview.'); } }).then(w); } return Promise.all([w(), w(), w(), w()]); });
+    panel.replaceChildren(el('p', 'kicker', 'Objects'), el('h2', null, 'Pictures and labels'), el('p', null, 'Nothing is hidden for want of a photograph: an object without an open picture at the Met stands as its label. Open one for the Met’s record, the page that cites it, and the letters where there are any.'), el('p', 'small', 'Pictures and records come live from the Met’s open catalog and are kept in this browser. Accession numbers were read from scanned publications, so a few will not be found.'));
+  }
+
+  /* ============ automatic identification: every mention tied to a museum record or a Wikipedia picture ============ */
+  var SUG = {}; try { SUG = JSON.parse(localStorage.getItem('hv-suggest') || '{}') || {}; } catch (e) { SUG = {}; }
+  Object.keys(SUG).forEach(function (k) { if (SUG[k] === null) delete SUG[k]; });   // results of earlier failed runs are looked up again
+  var BAKED = (window.HAVEMEYER_IDENTIFIED && window.HAVEMEYER_IDENTIFIED.sug) || null;   // made beforehand by bake_identifications.py
+  if (BAKED) { var PICS = window.HAVEMEYER_IDENTIFIED.images || []; Object.keys(BAKED).forEach(function (k) { var b = BAKED[k]; if (b && typeof b.img === 'string' && b.img.charAt(0) === '@') b.img = PICS[Number(b.img.slice(1))] || ''; }); }
+  if (BAKED) Object.keys(BAKED).forEach(function (k) { if (SUG[k] === undefined || (SUG[k] && SUG[k].none)) SUG[k] = BAKED[k]; });
+  function sugOf(id) { var x = SUG[id]; return x && !x.none ? x : null; }
+  function clearNotFound() { Object.keys(SUG).forEach(function (k) { if (!SUG[k] || SUG[k].none) delete SUG[k]; }); qCache = {}; saveSug(); }
+  function soft(p) { return p.then(function (x) { return x; }, function (e) { if (e && e.net) throw e; return null; }); }   // a refused search is "nothing"; an unreachable catalog is an error
+  function saveSug() { try { var keep = {}; Object.keys(SUG).forEach(function (k) { if (!BAKED || BAKED[k] !== SUG[k]) keep[k] = SUG[k]; }); localStorage.setItem('hv-suggest', JSON.stringify(keep)); } catch (e) {} }
+  var KW = { 'Sculpture': ['bronze', 'statuette', 'marble', 'relief', 'terracotta', 'bust', 'wax', 'statue'], 'Asian art': ['lacquer', 'screen', 'bronze', 'jade', 'porcelain', 'tea', 'sword', 'kakemono', 'textile'], 'Islamic and Near Eastern art': ['luster', 'lustre', 'bowl', 'tile', 'carpet', 'rug', 'jar', 'pottery', 'faience', 'persian'], 'Decorative arts and textiles': ['glass', 'tapestry', 'velvet', 'brocade', 'textile', 'favrile', 'vase', 'chest', 'cabinet'], 'Egyptian, Greek and Roman art': ['glass', 'helmet', 'statuette', 'head', 'tanagra', 'vase', 'marble', 'egyptian', 'greek'], 'Prints': ['etching', 'drypoint', 'lithograph', 'aquatint', 'print'], 'Drawings, pastels and watercolors': ['pastel', 'drawing', 'watercolor', 'charcoal', 'sketch'], 'Madonna or Virgin, artist not named': ['madonna', 'virgin', 'relief'], 'Painting, artist not named': ['portrait', 'landscape', 'still life'], 'Cassatt’s own work (paintings, pastels, prints)': ['cassatt', 'pastel', 'drypoint', 'mother'] };
+  function ws(t) { var o = {}; (String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]{4,}/g) || []).forEach(function (w) { o[w] = 1; }); return o; }
+  function overlap(a, b) { var n = 0; Object.keys(a).forEach(function (w) { if (b[w]) n++; }); return n; }
+  var qCache = {};
+  var DEPT = { P: [11, 21], 'Sculpture': [12], 'Asian art': [6], 'Islamic and Near Eastern art': [14], 'Decorative arts and textiles': [12, 1], 'Egyptian, Greek and Roman art': [10, 13], 'Prints': [9], 'Drawings, pastels and watercolors': [9, 11], 'Madonna or Virgin, artist not named': [12, 11], 'Cassatt’s own work (paintings, pastels, prints)': [1, 9, 11], 'Arms and armor': [4] };
+  var havIds = null;
+  function havemeyerIds() { havIds = havIds || mget(MET + '/search?q=Havemeyer').then(function (j) { return new Set((j && j.objectIDs) || []); }); havIds.catch(function () { havIds = null; }); return havIds; }
+  function metHavemeyer(q, artistOnly, depts) {   // Met objects with a Havemeyer credit line that answer a search
+    var key = (artistOnly ? 'A:' : 'Q:') + q + ':' + (depts || []).join(','); if (qCache[key]) return qCache[key];
+    var searches = (depts && depts.length ? depts : [0]).map(function (d) { return soft(mget(MET + '/search?' + (artistOnly ? 'artistOrCulture=true&' : '') + (d ? 'departmentId=' + d + '&' : '') + 'q=' + encodeURIComponent(q))); });
+    qCache[key] = Promise.all([havemeyerIds()].concat(searches)).then(function (got) {
+      var hav = got[0], all = []; got.slice(1).forEach(function (j) { ((j && j.objectIDs) || []).forEach(function (id) { if (all.indexOf(id) < 0) all.push(id); }); });
+      var both = all.filter(function (id) { return hav.has(id); }), ids = (both.length ? both : all).slice(0, 40);   // prefer ids the Havemeyer search also returns
+      return Promise.all(ids.map(function (id) { return soft(mget(MET + '/objects/' + id)); }));
+    }).then(function (os) { return os.filter(function (o) { return o && /havemeyer/i.test(o.creditLine || ''); }).map(function (o) { return { museum: 'The Metropolitan Museum of Art', id: String(o.objectID), number: o.accessionNumber, title: o.title, who: o.artistDisplayName || o.culture || '', date: o.objectDate, img: o.primaryImageSmall || '', url: o.objectURL, note: [o.department, o.creditLine].filter(Boolean).join(' · ') }; }); });
+    qCache[key].catch(function () { delete qCache[key]; }); return qCache[key];
+  }
+  function wikiPicture(q) {
+    var key = 'W:' + q; if (qCache[key]) return qCache[key];
+    qCache[key] = fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages%7Cinfo&inprop=url&piprop=thumbnail&pithumbsize=300&gsrsearch=' + encodeURIComponent(q)).then(function (r) { return r.ok ? r.json() : null; }, function () { var e = new Error('Wikipedia could not be reached from this page.'); e.net = true; throw e; }).then(function (j) {
+      var pages = j && j.query && j.query.pages, p = pages && pages[Object.keys(pages)[0]]; if (!p) return null;
+      return { museum: 'Wikipedia', id: String(p.pageid), number: '', title: p.title, who: '', date: '', img: (p.thumbnail && p.thumbnail.source) || '', url: p.fullurl || '', note: 'Wikipedia article found by search' };
+    });
+    qCache[key].catch(function () { delete qCache[key]; }); return qCache[key];
+  }
+  function best(list, text) { var t = ws(text), top = null; list.forEach(function (o) { var n = overlap(ws(o.title), t) * 2 + (o.img ? 1 : 0); if (!top || n > top.n) top = { o: o, n: n }; }); return top; }
+  var WBY = {}; D.works.forEach(function (w) { WBY[w.label] = w; });
+  function identifyWork(w) {
+    var accs = (w.acc || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean), sur = w.artist.replace(/\s*\(.*$/, '').replace(/^After /, '').split(' ').pop();
+    var firm = /number cited|another route/.test(w.out), elsewhere = /^Not/.test(w.met || '');
+    var viaAcc = accs.length ? soft(resolve(accs[0])).then(function (r) { return r && r.found ? { museum: 'The Metropolitan Museum of Art', id: '', number: r.num, title: r.title, who: r.artist, date: r.date, img: r.img || '', url: r.url, basis: 'the Met number tied to this work' + (firm ? '' : ' (a tentative suggestion)'), strength: firm ? 'strong' : 'tentative' } : null; }) : Promise.resolve(null);
+    return viaAcc.then(function (s) {
+      if (s && s.img) return s;
+      var viaMet = elsewhere || s ? Promise.resolve(null) : soft(metHavemeyer(sur, true, DEPT[w.g === 'P' ? 'P' : w.cat] || [])).then(function (list) { var b = best(list || [], w.label + ' ' + w.desc); return b && b.n >= 4 ? Object.assign({}, b.o, { basis: 'a Havemeyer work by ' + sur + ' at the Met whose title shares words with the letters’ wording', strength: 'tentative' }) : null; });
+      return viaMet.then(function (m) {
+        if (m && m.img) return m;
+        return soft(wikiPicture(w.wq || (sur + ' ' + w.label.replace(/\(.*?\)/g, '')))).then(function (p) {
+          if (p && p.img && (w.wq || overlap(ws(p.title), ws(w.label + ' ' + sur)) >= 1)) return Object.assign(p, { basis: 'a Wikipedia article found by searching the artist and title' + (elsewhere ? '; the work is not in the Met' : ''), strength: w.wq ? 'tentative' : 'weak' });
+          return s || m || null;
+        });
+      });
+    });
+  }
+  function identifySentence(m) {
+    var w = WBY[m.label] || WBY[m.inf.guess];
+    if (w) return identifyWork(w).then(function (s) { return s ? Object.assign({}, s, { basis: (m.ident ? 'identified by wording as “' : 'inferred to be “') + w.label + '”; ' + s.basis, strength: m.ident ? s.strength : 'weak' }) : null; });
+    var named = /, work not identified$/.test(m.inf.guess || '') ? m.inf.guess : /, work not identified$/.test(m.label) ? m.label : '';
+    if (named) { var a = named.replace(/, work not identified$/, ''), sur = a.split(' ').pop();
+      return soft(metHavemeyer(sur, true, DEPT[m.g === 'P' ? 'P' : m.kind] || [])).then(function (list) {
+        var b = best(list || [], m.t); if (b) return Object.assign({}, b.o, { basis: 'a Havemeyer work by ' + a + ' at the Met' + (b.n >= 3 ? ' whose title shares words with the sentence' : '; the sentence does not say which work'), strength: b.n >= 3 ? 'tentative' : 'weak' });
+        return soft(wikiPicture(a + (m.g === 'P' ? ' painter' : ' artist'))).then(function (p) { return p && p.img ? Object.assign(p, { basis: 'the Wikipedia article on ' + a + '; no Havemeyer work by this artist was found at the Met', strength: 'weak' }) : null; });
+      });
+    }
+    var kws = (KW[m.kind] || []).filter(function (k) { return m.t.toLowerCase().indexOf(k) >= 0; }).slice(0, 2); if (!kws.length) kws = (KW[m.kind] || []).slice(0, 1); if (!kws.length) return Promise.resolve(null);
+    return soft(metHavemeyer(kws.join(' '), false, DEPT[m.kind] || [])).then(function (list) {
+      var b = best(list || [], m.t); if (b) return Object.assign({}, b.o, { basis: 'a Havemeyer object at the Met found with “' + kws.join(' ') + '”; an example of the kind, not necessarily the one meant', strength: 'weak' });
+      return kws.length > 1 ? soft(metHavemeyer(kws[0], false, DEPT[m.kind] || [])).then(function (l2) { var b2 = best(l2 || [], m.t); return b2 ? Object.assign({}, b2.o, { basis: 'a Havemeyer object at the Met found with “' + kws[0] + '”; an example of the kind, not necessarily the one meant', strength: 'weak' }) : null; }) : null;
+    });
+  }
+  function sugCardFor(id, onAccept) {
+    var sg = sugOf(id); if (!sg) return null; var d = el('div', 'sug'), th = el('div', 'th'); if (sg.img) { var im = new Image(); im.alt = ''; im.src = sg.img; im.onerror = function () { im.remove(); }; th.append(im); }
+    var tx = el('div'); tx.append(el('div', 'small', 'Automatic suggestion (' + sg.strength + '), not reviewed'), el('b', null, sg.title || '(untitled)'), document.createTextNode([sg.museum, sg.who, sg.number].filter(Boolean).join(' · ')), el('div', 'small', 'Basis: ' + sg.basis + '.'));
+    if (sg.url) tx.append(link('Open record', sg.url)); if (onAccept) { var b = el('button', 'btn', 'Use this object'); b.type = 'button'; b.style.marginLeft = '10px'; b.addEventListener('click', function () { onAccept(sg); }); tx.append(b); }
+    d.append(th, tx); return d;
+  }
+  var idRun = { on: false };
+  function identifyAll(items, onStep) {
+    idRun.on = false; var mine = idRun = { on: true }, i = 0, failed = 0, netMsg = '';
+    function w() { if (!mine.on || i >= items.length) return Promise.resolve(); var x = items[i++]; if (SUG[x.id] !== undefined) { onStep(i, failed, netMsg); return Promise.resolve().then(w); }
+      return (x.type === 'work' ? identifyWork(x.w) : identifySentence(x.m)).then(function (sg) { SUG[x.id] = sg ? { museum: sg.museum, id: sg.id, number: sg.number, title: sg.title, who: sg.who, img: sg.img, url: sg.url, basis: sg.basis, strength: sg.strength } : { none: 1 }; if (i % 20 === 0) saveSug(); onStep(i, failed, netMsg); },
+        function (e) { failed++; if (e && e.net) { mine.on = false; netMsg = e.message + ' Nothing was recorded for the items not reached. This happens inside a preview, offline, or behind a network that blocks the Met; open the deployed page or the downloaded file and press “Try again”, or run bake_identifications.py once (see the README) so the page no longer needs to reach the catalogs.'; } onStep(i, failed, netMsg); }).then(w); }
+    return Promise.all([w(), w(), w()]).then(function () { saveSug(); mine.on = false; return netMsg; });
+  }
+
+  /* ============ Review ============ */
+  function museumSearch(src, q, hav) {
+    var query = (hav ? 'Havemeyer ' : '') + q;
+    if (src === 'met') return mget(MET + '/search?q=' + encodeURIComponent(query)).then(function (j) { var ids = ((j && j.objectIDs) || []).slice(0, 12); return Promise.all(ids.map(function (id) { return mget(MET + '/objects/' + id).catch(function () { return null; }); })); }).then(function (os) { return os.filter(Boolean).filter(function (o) { return !hav || /havemeyer/i.test(o.creditLine || ''); }).map(function (o) { return { museum: 'The Metropolitan Museum of Art', id: String(o.objectID), number: o.accessionNumber, title: o.title, who: o.artistDisplayName || o.culture || '', date: o.objectDate, img: o.primaryImageSmall, url: o.objectURL, note: [o.department, o.creditLine].filter(Boolean).join(' · ') }; }); });
+    var j = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error('answered ' + r.status); return r.json(); }); };
+    if (src === 'aic') return j('https://api.artic.edu/api/v1/artworks/search?limit=12&fields=id,title,artist_display,date_display,image_id,provenance_text,department_title,main_reference_number&q=' + encodeURIComponent(query)).then(function (r) { return (r.data || []).filter(function (o) { return !hav || /havemeyer/i.test(o.provenance_text || ''); }).map(function (o) { return { museum: 'Art Institute of Chicago', id: String(o.id), number: o.main_reference_number, title: o.title, who: (o.artist_display || '').split('\n')[0], date: o.date_display, img: o.image_id ? 'https://www.artic.edu/iiif/2/' + o.image_id + '/full/200,/0/default.jpg' : '', url: 'https://www.artic.edu/artworks/' + o.id, note: o.department_title || '' }; }); });
+    if (src === 'cma') return j('https://openaccess-api.clevelandart.org/api/artworks/?limit=12&q=' + encodeURIComponent(query)).then(function (r) { return (r.data || []).filter(function (o) { return !hav || /havemeyer/i.test(JSON.stringify(o.provenance || '') + (o.creditline || '')); }).map(function (o) { return { museum: 'Cleveland Museum of Art', id: String(o.id), number: o.accession_number, title: o.title, who: ((o.creators || [])[0] || {}).description || '', date: o.creation_date, img: (o.images && o.images.web && o.images.web.url) || '', url: o.url, note: o.department || '' }; }); });
+    return j('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&type=item&limit=10&search=' + encodeURIComponent(q)).then(function (r) { return (r.search || []).map(function (o) { return { museum: 'Wikidata (any museum)', id: o.id, number: o.id, title: o.label, who: '', date: '', img: '', url: 'https://www.wikidata.org/wiki/' + o.id, note: o.description || '' }; }); });
+  }
+  function reviewForm(id, defaults, onSaved) {
+    var cur = REV[id] || {}, st = cur.status || '', obj = cur.obj || null, f = el('div', 'form');
+    f.append(el('p', 'small', 'Your decision is kept in this browser. Use “Download reviews” in the Review section to save or share it.'));
+    var opts = [['confirmed', 'The inference is right'], ['corrected', 'Correct it: it refers to the object chosen below'], ['rejected', 'No object, or it cannot be told']], radios = [];
+    opts.forEach(function (o) { var l = el('label', 'row'), r = el('input'); r.type = 'radio'; r.name = 'st'; r.value = o[0]; r.checked = st === o[0]; r.addEventListener('change', function () { st = o[0]; }); radios.push(r); l.append(r, document.createTextNode(o[1])); f.append(l); });
+    var kl = el('label', null, 'Kind of object'), ks = el('select'); D.kinds.forEach(function (k) { var o = el('option', null, k.kind); o.value = k.kind; ks.append(o); }); ks.value = cur.kind || defaults.kind; kl.append(ks); f.append(kl);
+    var pk = el('div'); f.append(pk);
+    function drawPicked() { pk.replaceChildren(); if (!obj) return; var d = el('div', 'picked'); var b = el('b', null, obj.title || '(untitled)'); b.style.color = 'var(--text-h)'; d.append(el('div', 'small', 'Associated object'), b, el('div', null, [obj.museum, obj.who, obj.number].filter(Boolean).join(' · ')));
+      if (obj.url) d.append(link('Open record', obj.url), document.createTextNode('  ')); var rm = el('button', 'btn', 'Remove'); rm.type = 'button'; rm.style.marginTop = '6px'; rm.addEventListener('click', function () { obj = null; drawPicked(); }); d.append(el('div'), rm); pk.append(d); }
+    drawPicked();
+    function pick(o) { obj = o; st = 'corrected'; radios[1].checked = true; drawPicked(); }
+    var sc = sugCardFor(id, function (sg) { pick({ museum: sg.museum, id: sg.id, number: sg.number, title: sg.title, who: sg.who, img: sg.img, url: sg.url, fromSuggestion: true }); }); if (sc) f.insertBefore(sc, f.children[1]);
+    f.append(el('h3', null, 'Find the object in a museum catalog'));
+    var sl = el('label', null, 'Catalog'), ss = el('select'); [['met', 'The Met (open API)'], ['aic', 'Art Institute of Chicago'], ['cma', 'Cleveland Museum of Art'], ['wd', 'Wikidata (any museum)']].forEach(function (o) { var x = el('option', null, o[1]); x.value = o[0]; ss.append(x); }); sl.append(ss); f.append(sl);
+    var ql = el('label', null, 'Search words'), qi = el('input'); qi.type = 'text'; qi.value = defaults.query || ''; ql.append(qi); f.append(ql);
+    var hl = el('label', 'row'), hc = el('input'); hc.type = 'checkbox'; hc.checked = true; hl.append(hc, document.createTextNode('Only objects with Havemeyer in the credit line or provenance')); f.append(hl);
+    var sb = el('button', 'btn', 'Search'); sb.type = 'button'; var out = el('div'); f.append(sb, out);
+    sb.addEventListener('click', function () { sb.disabled = true; out.textContent = 'Searching…';
+      museumSearch(ss.value, qi.value.trim(), hc.checked && ss.value !== 'wd').then(function (list) { out.replaceChildren(el('p', 'small', list.length ? list.length + ' results. Choose the one this refers to.' : 'Nothing found. Try fewer words, untick the Havemeyer box, or another catalog.'));
+        list.forEach(function (o) { var r = el('div', 'res'), th = el('div', 'th'); if (o.img) { var im = new Image(); im.alt = ''; im.src = o.img; im.onerror = function () { im.remove(); }; th.append(im); } var tx = el('div'); tx.append(el('b', null, o.title || '(untitled)'), document.createTextNode([o.who, o.date, o.number].filter(Boolean).join(' · ')), el('div', 'small', o.note)); var a = el('button', 'btn', 'Associate'); a.type = 'button'; a.addEventListener('click', function () { pick(o); }); r.append(th, tx, a); out.append(r); });
+      }, function (e) { out.textContent = 'This catalog could not be reached from here' + (e && e.message ? ' (' + e.message + ')' : '') + '. Enter the object by hand below. Searches work once the page is served from the web.'; }).then(function () { sb.disabled = false; }); });
+    f.append(el('h3', null, 'Or enter it by hand'));
+    var mm = el('input'), mn = el('input'), mt = el('input'), mu = el('input'); [[mm, 'Museum or owner'], [mt, 'Title or description'], [mn, 'Accession or object number'], [mu, 'Link to the record']].forEach(function (x) { x[0].type = 'text'; var l = el('label', null, x[1]); l.append(x[0]); f.append(l); });
+    var mb = el('button', 'btn', 'Use this entry'); mb.type = 'button'; mb.addEventListener('click', function () { if (!mm.value.trim() && !mt.value.trim()) return; pick({ museum: mm.value.trim() || 'Not stated', title: mt.value.trim(), number: mn.value.trim(), url: /^https?:\/\//.test(mu.value.trim()) ? mu.value.trim() : '', who: '', id: '', manual: true }); }); f.append(mb);
+    var nl = el('label', null, 'Note'), nt = el('textarea'); nt.value = cur.note || ''; nl.append(nt); f.append(nl);
+    var bl = el('label', null, 'Your name or initials'), bi = el('input'); bi.type = 'text'; try { bi.value = cur.by || localStorage.getItem('hv-reviewer') || ''; } catch (e) {} bl.append(bi); f.append(bl);
+    var msg = el('p', 'small'), btns = el('div', 'btns'), sv = el('button', 'btn primary', 'Save review'), cl = el('button', 'btn', 'Clear review'); sv.type = cl.type = 'button';
+    sv.addEventListener('click', function () { if (!st) { msg.textContent = 'Choose one of the three decisions first.'; return; } if (st === 'corrected' && !obj) { msg.textContent = 'Choose or enter the object it refers to, or pick another decision.'; return; }
+      REV[id] = { status: st, kind: ks.value, obj: st === 'rejected' ? null : obj, note: nt.value.trim(), by: bi.value.trim(), at: new Date().toISOString(), what: defaults.what, inferred: defaults.inferred, source: defaults.source };
+      try { localStorage.setItem('hv-reviewer', bi.value.trim()); } catch (e) {} msg.textContent = saveRev() ? 'Saved in this browser.' : 'Could not save in this browser; download the reviews now to keep them.'; if (onSaved) onSaved(); });
+    cl.addEventListener('click', function () { delete REV[id]; saveRev(); msg.textContent = 'Review cleared.'; if (onSaved) onSaved(); });
+    btns.append(sv, cl); f.append(btns, msg); return f;
+  }
+  var rvF = { queue: 'sent', g: '', conf: '', status: '' };
+  function vReview() {
+    var items = [];
+    D.mentions.forEach(function (m) { items.push({ id: m.mid, type: 'sent', g: m.g, kind: m.kind, conf: m.inf.conf, date: m.d, text: m.t, guess: m.inf.guess, m: m }); });
+    D.works.forEach(function (w) { items.push({ id: 'work:' + w.id, type: 'work', g: w.g, kind: w.cat, conf: w.acc ? (/number cited|another route/.test(w.out) ? 'identified' : 'medium') : 'low', date: w.first, text: w.label + ' (' + w.artist + ')', guess: w.met || 'No museum object suggested', w: w }); });
+    var nRev = Object.keys(REV).length;
+    head('Review', 'Check the inferences. <b>' + nRev + '</b> reviewed so far.', 'Every identification here was made by rule. A reviewer can confirm it, reject it, or correct it by tying the sentence or the work to an object in the Met’s catalog or another museum’s. Reviews are kept in this browser and can be downloaded and loaded as a file.');
+    var bar = el('div', 'chips'), dj = el('button', 'btn', 'Download reviews (JSON)'), dc = el('button', 'btn', 'Download reviews (CSV)'), up = el('button', 'btn', 'Load reviews (JSON)'), fi = el('input'); fi.type = 'file'; fi.accept = '.json,application/json'; fi.hidden = true; dj.type = dc.type = up.type = 'button';
+    function dl(name, text, type) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+    dj.addEventListener('click', function () { dl('havemeyer_reviews.json', JSON.stringify({ exported: new Date().toISOString(), reviews: REV }, null, 1), 'application/json'); });
+    dc.addEventListener('click', function () { var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['id', 'status', 'kind', 'what_was_reviewed', 'inference', 'museum', 'object_title', 'object_number', 'object_id', 'object_url', 'entered_by_hand', 'note', 'reviewer', 'reviewed_at', 'source_link']];
+      Object.keys(REV).forEach(function (k) { var r = REV[k], o = r.obj || {}; rows.push([k, r.status, r.kind, r.what, r.inferred, o.museum, o.title, o.number, o.id, o.url, o.manual ? 'yes' : '', r.note, r.by, r.at, r.source]); }); dl('havemeyer_reviews.csv', '\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n'), 'text/csv'); });
+    up.addEventListener('click', function () { fi.click(); });
+    fi.addEventListener('change', function () { var file = fi.files[0]; if (!file) return; var rd = new FileReader(); rd.onload = function () { try { var j = JSON.parse(String(rd.result)), inc = j.reviews || j, n = 0; Object.keys(inc).forEach(function (k) { var a = inc[k], b = REV[k]; if (a && a.status && (!b || String(a.at) > String(b.at))) { REV[k] = a; n++; } }); saveRev(); vReview(); panel.replaceChildren(el('p', 'kicker', 'Review'), el('h2', null, n + ' reviews loaded'), el('p', null, 'Where the file and this browser both had a review, the newer one was kept.')); } catch (e) { panel.replaceChildren(el('p', 'kicker', 'Review'), el('h2', null, 'That file could not be read'), el('p', null, 'Choose a file made with “Download reviews (JSON)”.')); } }; rd.readAsText(file); fi.value = ''; });
+    var ida = el('button', 'btn primary', 'Identify everything automatically'); ida.type = 'button'; var ds = el('button', 'btn', 'Download identifications (CSV)'); ds.type = 'button'; var idst = el('p', 'small');
+    function nSug() { var n = 0, p = 0; items.forEach(function (x) { var q = sugOf(x.id); if (q) { n++; if (q.img) p++; } }); return [n, p, items.filter(function (x) { return SUG[x.id] !== undefined; }).length]; }
+    function idText(extra) { var c = nSug(); idst.textContent = c[2] + ' of ' + items.length + ' sentences and works looked up: ' + c[0] + ' tied to a museum record or Wikipedia article, ' + c[1] + ' with a picture.' + (extra ? ' ' + extra : ''); }
+    ida.addEventListener('click', function () { if (idRun.on) { idRun.on = false; ida.textContent = 'Identify everything automatically'; return; } ida.textContent = 'Pause';
+      identifyAll(items.slice().sort(function (a, b) { return (a.type === 'work' ? 0 : 1) - (b.type === 'work' ? 0 : 1); }), function (n, f, msg) { if (n % 5 === 0 || msg) idText(msg || (f ? f + ' lookups failed.' : '')); }).then(function (msg) { ida.textContent = 'Identify everything automatically'; if (msg) idText(msg); else vReview(); }); });
+    var ir = el('button', 'btn', 'Try again for those not found'); ir.type = 'button'; ir.addEventListener('click', function () { clearNotFound(); ida.click(); });
+    ds.addEventListener('click', function () { var cell = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, rows = [['id', 'type', 'kind', 'date', 'what', 'inference', 'suggested_museum', 'suggested_title', 'suggested_number', 'suggested_url', 'suggested_image', 'basis', 'strength', 'review_status', 'reviewed_object']];
+      items.forEach(function (x) { var sg = sugOf(x.id) || {}, r = REV[x.id] || {}; rows.push([x.id, x.type === 'work' ? 'work' : 'sentence', x.kind, x.date, x.text, x.guess, sg.museum, sg.title, sg.number, sg.url, sg.img, sg.basis, sg.strength, r.status, r.obj ? r.obj.museum + ': ' + r.obj.title + (r.obj.number ? ' (' + r.obj.number + ')' : '') : '']); }); dl('havemeyer_identifications.csv', '\ufeff' + rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n'), 'text/csv'); });
+    bar.append(ida, ir, ds, dj, dc, up, fi); stage.append(bar, idst); setTimeout(function () { idText(); }, 0);
+    function chipRow(label, key, opts) { var row = el('div', 'chips'); row.append(el('span', 'small', label)); opts.forEach(function (o) { var b = el('button', 'chip', o[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(rvF[key] === o[0])); b.addEventListener('click', function () { rvF[key] = o[0]; vReview(); }); row.append(b); }); stage.append(row); }
+    chipRow('Review', 'queue', [['sent', 'Sentences'], ['work', 'Identified works']]);
+    chipRow('Kind', 'g', [['', 'All'], ['N', 'Not paintings'], ['P', 'Paintings'], ['U', 'Uncertain']]);
+    chipRow('Inference', 'conf', [['', 'All'], ['low', 'Weak'], ['medium', 'Medium'], ['identified', 'Identified by wording']]);
+    chipRow('Status', 'status', [['', 'All'], ['todo', 'Not yet reviewed'], ['confirmed', 'Confirmed'], ['corrected', 'Corrected'], ['rejected', 'Rejected']]);
+    var list = items.filter(function (x) { var r = REV[x.id]; return x.type === rvF.queue && (!rvF.g || x.g === rvF.g) && (!rvF.conf || x.conf === rvF.conf) && (!rvF.status || (rvF.status === 'todo' ? !r : r && r.status === rvF.status)); });
+    list.sort(function (a, b) { return ({ low: 0, medium: 1, identified: 2 })[a.conf] - ({ low: 0, medium: 1, identified: 2 })[b.conf] || ((a.date || '9') < (b.date || '9') ? -1 : 1); });
+    var done = list.filter(function (x) { return REV[x.id]; }).length;
+    stage.append(el('p', 'small', list.length + ' to show, ' + done + ' of them reviewed. Weakest inferences first.'));
+    var box = el('div'), shown = 60; stage.append(box);
+    function openItem(x, row) {
+      box.querySelectorAll('.sel').forEach(function (y) { y.classList.remove('sel'); }); if (row) row.classList.add('sel');
+      var after = function () { var r = REV[x.id], tg = row && row.querySelector('.tag'); if (tg) { tg.className = 'tag' + (r ? ' st-' + r.status : ''); tg.textContent = r ? r.status : 'to review'; } };
+      if (x.type === 'sent') { var m = x.m;
+        panel.replaceChildren(el('p', 'kicker', m.kind), el('h2', null, m.label), quote(m));
+        var inf = el('p'); inf.append(el('b', null, m.inf.conf === 'identified' ? 'Identified by wording: ' : 'Inference (' + (m.inf.conf === 'low' ? 'weak' : 'medium') + '): '), document.createTextNode((m.inf.guess ? '“' + m.inf.guess + '”. ' : 'no object suggested. ') + 'Basis: ' + (m.inf.why || 'none') + '.')); inf.querySelector('b').style.color = 'var(--text-h)'; panel.append(inf);
+        panel.append(reviewForm(x.id, { kind: m.kind, query: (m.inf.guess || m.label).replace(/, work not identified$/, '').replace(/\(.*?\)/g, '').replace(/[“”"':;,/]/g, ' ').split(/\s+/).slice(0, 5).join(' '), what: m.t, inferred: m.inf.guess, source: m.u }, after));
+      } else { var w = x.w;
+        panel.replaceChildren(el('p', 'kicker', w.cat + ' · ' + w.artist), el('h2', null, w.label), el('p', null, w.desc));
+        var sg = el('p'); sg.append(el('b', null, 'Suggested museum object: '), document.createTextNode((w.met || 'none') + (w.acc ? ' (' + w.acc + ')' : '') + '. Standing: ' + w.out + '.')); sg.querySelector('b').style.color = 'var(--text-h)'; panel.append(sg);
+        (w.acc || '').split(';').map(function (a) { return a.trim(); }).filter(Boolean).forEach(function (a) { metRecord(a, panel); });
+        panel.append(reviewForm(x.id, { kind: w.cat, query: w.wq || (w.artist.replace(/\s*\(.*$/, '') + ' ' + w.label.replace(/\(.*?\)/g, '')).split(/\s+/).slice(0, 6).join(' '), what: w.label + ' (' + w.artist + ')', inferred: (w.met || '') + (w.acc ? ' ' + w.acc : ''), source: '' }, after));
+        panel.append(el('h3', null, 'In the letters')); D.mentions.filter(function (m) { return m.label === w.label; }).slice(0, 8).forEach(function (m) { panel.append(quote(m)); });
+      }
+      panel.scrollTop = 0;
+    }
+    (function draw() { box.replaceChildren(); list.slice(0, shown).forEach(function (x) { var r = REV[x.id], sgx = sugOf(x.id), b = el('button', 'rv' + (sgx ? ' has' : '')); b.type = 'button'; var mid = el('span'); mid.append(document.createTextNode(x.text.slice(0, 170) + (x.text.length > 170 ? '…' : '')), el('small', null, (x.type === 'sent' ? x.kind + ' · inferred: ' : 'suggested: ') + (r && r.obj ? 'reviewer chose ' + r.obj.museum + ', ' + r.obj.title : (x.guess || 'nothing'))));
+        b.append(el('span', null, x.date || 'undated')); if (sgx) { var mn = el('span', 'mini'); if (sgx.img) { var mi = new Image(); mi.alt = ''; mi.loading = 'lazy'; mi.src = sgx.img; mi.onerror = function () { mi.remove(); }; mn.append(mi); } b.append(mn); }
+        if (sgx && !(r && r.obj)) mid.append(el('small', null, 'automatic: ' + sgx.museum + ', ' + sgx.title + (sgx.number ? ' (' + sgx.number + ')' : '')));
+        b.append(mid, el('span', 'tag' + (r ? ' st-' + r.status : ''), r ? r.status : 'to review')); b.addEventListener('click', function () { openItem(x, b); }); box.append(b); });
+      if (shown < list.length) { var m = el('button', 'btn', 'Show ' + Math.min(200, list.length - shown) + ' more'); m.type = 'button'; m.style.marginTop = '10px'; m.addEventListener('click', function () { shown += 200; draw(); }); box.append(m); } })();
+    panel.replaceChildren(el('p', 'kicker', 'Review'), el('h2', null, 'How reviewing works'), el('p', null, 'Open a sentence or a work. Read the passage and the inference, then confirm it, reject it, or correct it by searching a museum catalog and choosing the object, or by entering the object by hand.'),
+      el('p', 'small', 'This site has no server, so reviews stay in the browser where they are made. To keep them, share them, or bring them back into the project, download them; a colleague can load the file and carry on. Catalog searches need the page to be served from the web.'));
+  }
+
+  /* ============ 6. About ============ */
+  function vAbout() {
+    var A = D.about; head('About', 'The Havemeyer Family Papers relating to Art Collecting, <b>' + A.years[0] + '–' + A.years[1] + '</b>.', 'What the sources are, how the sorting was done, and what it cannot tell you.');
+    var b = el('div', 'about'); stage.append(b); function P(t) { b.append(el('p', null, t)); } function H(t) { b.append(el('h2', null, t)); }
+    H('The papers'); P('Letters, writings, notes and ephemera about the Havemeyers’ art collecting between 1901 and 1922: mostly correspondence to Louisine Havemeyer from the dealers and agents who worked for the family, and a large share of her correspondence with Mary Cassatt. This follows the abstract of the finding aid prepared by Adrianna Del Collo for The Metropolitan Museum of Art Libraries. The digitized papers are ' + A.records + ' records in ' + A.boxes + ' boxes and ' + A.folders + ' folders of the Libraries’ Manuscripts collection on CONTENTdm.');
+    var ls = el('p'); ls.append(link('The finding aid', A.findingAid), document.createTextNode(' · '), link('The digitized papers', A.search)); b.append(ls);
+    H('What was read'); P(C.letters + ' letters and documents have a transcription, made by a model reading the scans, with an English translation where the letter is in French. Nothing was corrected by hand here. Sentences were sorted from the English text.');
+    P('Outside the papers, ' + C.passages.toLocaleString() + ' passages from ' + C.outsideRecords + ' other CONTENTdm records were used, mostly Met publications and press releases, wherever a page prints the Havemeyer name. From them come ' + C.accs + ' Met accession numbers cited with a Havemeyer credit line.');
+    H('How things were sorted'); P('A sentence counts as naming a painting when it names a painter or uses a word such as portrait or landscape, and as naming another object when it uses a word such as bronze, pastel, lacquer, tapestry or Tanagra, or names a sculptor or printmaker. A painting here is a work in oil or tempera; pastels, drawings and prints are counted with other objects. The 105 identified works were recognised by reading the passages on the main artists and then matching by rule.');
+    P('Met objects in the publications were sorted from the appendix of Splendid Legacy (1993) where the number is listed there, and otherwise from the words printed near the number. The department on the Met’s own record is the authority.');
+    H('What this cannot tell you'); P('The counts are of sentences and letters, not of objects or purchases. Sorting by rule misfiles some sentences: bronze can be a colour, and a sentence beside a sculpture discussion can be pulled in. Sums are as written, unconverted. Every figure is a starting point for reading the sentences shown beside it, each of which links to its record in CONTENTdm.');
+    panel.replaceChildren(el('p', 'kicker', 'About'), el('h2', null, 'Sources at a glance'), el('p', 'small', 'Havemeyer Family Papers relating to Art Collecting, 1901–1922, The Metropolitan Museum of Art Libraries. ' + A.credit));
+    A.creators.slice(0, 8).forEach(function (c) { var d = el('div', 'stat'); d.append(el('span', null, c[0]), el('b', null, c[1] + ' records')); panel.append(d); });
+  }
+
+  var VIEWS = { together: vTogether, acquired: vAcquired, valued: vValued, described: vDescribed, objects: vObjects, review: vReview, about: vAbout };
+  document.querySelectorAll('nav button').forEach(function (b) { b.addEventListener('click', function () { stop.stop = true; document.querySelectorAll('nav button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); }); VIEWS[b.dataset.v](); stage.scrollTop = 0; window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + b.dataset.v); } catch (e) {} }); });
+  var start = (location.hash || '').slice(1); if (VIEWS[start]) document.querySelector('nav button[data-v="' + start + '"]').click(); else vTogether();
+})();
+</script>
+</body>
+</html>
